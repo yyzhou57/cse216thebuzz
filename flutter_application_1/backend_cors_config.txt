@@ -1,0 +1,84 @@
+# Backend CORS Configuration Guide
+
+## Problem
+The application is experiencing CORS (Cross-Origin Resource Sharing) issues:
+- Web frontend cannot access the backend API due to CORS restrictions
+- The error message indicates that credentials are not supported with wildcard origins
+
+## Fix Required in Backend (Java)
+
+Find this code in `src/main/java/edu/lehigh/cse216/skibidihawks/backend/App.java`:
+
+```java
+// Enable CORS for all routes
+app.before(ctx -> {
+    ctx.header("Access-Control-Allow-Origin", "*");
+    ctx.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    ctx.header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With");
+    ctx.header("Access-Control-Allow-Credentials", "true"); // This won't work with "*"
+});
+```
+
+### The Problem: 
+You cannot use `Access-Control-Allow-Origin: "*"` and `Access-Control-Allow-Credentials: "true"` together. 
+The browser will reject this configuration for security reasons.
+
+### Solution:
+Update the CORS configuration to specify exact origins:
+
+```java
+// Enable CORS for all routes
+app.before(ctx -> {
+    // Define allowed origins
+    String[] allowedOrigins = {
+        "http://localhost:5173",  // Web frontend
+        "http://localhost:3000",  // Alternative web port
+        "http://localhost:8080"   // Same origin
+    };
+    
+    // Get the origin from the request
+    String origin = ctx.header("Origin");
+    
+    // Check if the origin is allowed
+    if (origin != null && Arrays.asList(allowedOrigins).contains(origin)) {
+        ctx.header("Access-Control-Allow-Origin", origin);
+        ctx.header("Access-Control-Allow-Credentials", "true");
+    } else {
+        // For non-browser requests or unknown origins
+        ctx.header("Access-Control-Allow-Origin", "*");
+        // Don't include credentials for wildcard origins
+    }
+    
+    // Common headers for all responses
+    ctx.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    ctx.header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With");
+});
+
+// Add options handler for preflight requests
+app.options("/*", ctx -> {
+    ctx.status(200);
+});
+```
+
+## Web Frontend Changes
+
+In the web frontend, ensure all fetch requests include credentials:
+
+```javascript
+fetch('http://localhost:8080/api/endpoint', {
+  credentials: 'include',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + token
+  }
+})
+```
+
+## Testing
+
+After making these changes:
+1. Restart the backend server
+2. Clear browser cache and cookies
+3. Test the web application's API requests
+
+This should resolve the CORS issues and allow the web application to communicate with the backend. 

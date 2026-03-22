@@ -1,0 +1,264 @@
+.post {
+    background-color: #e9bf04;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 40%; /* Adjust the gap value as needed */
+    margin-bottom: 10px;
+  }
+
+.post-author {
+    font-weight: 600;
+    color: #1a1a1a;
+    width: 500px;
+    font-size: 2em;
+    border: none;
+    font-style: oblique;
+}
+
+.post-content {
+    color: #000000;
+    background-color: #ffffff;
+    font-size: 1.75em;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-radius: 8px;
+}
+
+.post-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.like-button {
+    background-color: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 8px 16px;
+    font-size: 0.95em;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dislike-button {
+    background-color: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 8px 16px;
+    font-size: 0.95em;
+    color: #a94442;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dislike-button:hover {
+    background-color: #fbeee6;
+    border-color: #e53e3e;
+    color: #e53e3e;
+}
+
+.dislike-button.disliked {
+    background-color: #ffe5e5;
+    border-color: #e53e3e;
+    color: #e53e3e;
+}
+
+
+.like-button:hover {
+    background-color: #f7fafc;
+    border-color: #4299e1;
+    color: #4299e1;
+}
+
+.like-button.liked {
+    background-color: #ebf8ff;
+    border-color: #4299e1;
+    color: #4299e1;
+}
+
+.delete-button {
+    background-color: #fff;
+    border: 2px solid #feb2b2;
+    border-radius: 24px;
+    padding: 8px 16px;
+    font-size: 0.95em;
+    color: #e53e3e;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.delete-button:hover {
+    background-color: #fff5f5;
+    border-color: #e53e3e;
+}
+
+.delete-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.comments-section {
+    margin-top: 16px;
+}
+
+.comment-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.comment-input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95em;
+    transition: border-color 0.2s ease;
+}
+
+.comment-input:focus {
+    outline: none;
+    border-color: #4299e1;
+}
+
+.comment-submit {
+    background-color: #4299e1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.comment-submit:hover {
+    background-color: #3182ce;
+}
+
+.comment-submit:disabled {
+    background-color: #a0aec0;
+    cursor: not-allowed;
+}
+
+.comment {
+    background-color: #f8fafc;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    font-size: 1.25em;
+}
+
+.comment-author {
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 4px;
+    display: block;
+    font-size: 1.5em;
+    font-style: oblique;
+}
+
+.comment-content {
+    color: #4a5568;
+    margin: 0;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+.no-comments {
+    color: #718096;
+    font-style: italic;
+    text-align: center;
+    padding: 16px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+}
+
+.comment-edit-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.comment-edit-input {
+    flex: 1;
+    padding: 8px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.95em;
+}
+
+.comment-edit-input:focus {
+    outline: none;
+    border-color: #4299e1;
+}
+
+.comment-save-button,
+.comment-cancel-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.2s ease;
+}
+
+.comment-save-button {
+    background-color: #4299e1;
+    color: white;
+}
+
+.comment-save-button:hover {
+    background-color: #3182ce;
+}
+
+.comment-cancel-button {
+    background-color: #edf2f7;
+    color: #4a5568;
+}
+
+.comment-cancel-button:hover {
+    background-color: #e2e8f0;
+}
+
+.comment-edit-button {
+    background: none;
+    border: none;
+    color: #4299e1;
+    font-size: 0.9em;
+    cursor: pointer;
+    padding: 4px 8px;
+    margin-left: 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.comment-edit-button:hover {
+    background-color: #ebf8ff;
+    text-decoration: none;
+}   

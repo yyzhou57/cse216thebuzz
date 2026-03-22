@@ -1,0 +1,29 @@
+/* Button styling for both “Profile” and “Exit” */
+.profile {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 0px 20px;
+    width: 200px;
+    height: 50px;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  
+  .profile:hover {
+    opacity: 0.9;
+  }
+  
+  /* Layout padding for the profile “page” view */
+  .profile-page {
+    padding: 20px;
+  }
+  
+  /* Extra spacing when using the .exit modifier */
+  .exit {
+    margin-top: 16px;
+    background: #ff0000;
+    font-size: 1.5rem;
+  }
+  

@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"edu.lehigh.cse216.skibidihawks.backend","l":"App"},{"p":"edu.lehigh.cse216.skibidihawks.backend","l":"Database"},{"p":"edu.lehigh.cse216.skibidihawks.backend","l":"Post"}];updateSearchResults();

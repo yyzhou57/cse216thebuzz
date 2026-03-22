@@ -1,0 +1,10 @@
+{
+  "spec_dir": "src",
+  "spec_files": [
+    "**/*.spec.ts",
+    "**/*.spec.tsx"
+  ],
+  "helpers": [
+    "../node_modules/ts-node/register"
+  ]
+}

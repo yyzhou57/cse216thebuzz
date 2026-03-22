@@ -1,0 +1,17 @@
+.post-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.no-posts {
+    text-align: center;
+    color: #718096;
+    font-size: 1.1rem;
+    margin: 2rem 0;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px var(--shadow-color);
+} 
